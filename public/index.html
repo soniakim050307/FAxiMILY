@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>FAxiMILY · 대화</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{--pink:#C9285F;--cream:#F5F0E8;--ink:#1F1F1F}
+  *{box-sizing:border-box}
+  body{margin:0;background:#fff;color:var(--ink);font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+  .app{max-width:430px;margin:0 auto;height:100dvh;display:flex;flex-direction:column}
+  header{padding:18px 20px 12px;display:flex;justify-content:space-between;align-items:baseline}
+  header b{font-family:"Space Grotesk",sans-serif;letter-spacing:.02em}
+  header span{font-size:13px;color:#8a8a8a}
+  #log{flex:1;overflow-y:auto;padding:8px 20px 16px;display:flex;flex-direction:column;gap:14px}
+  .q{font-size:20px;font-weight:700;line-height:1.4}
+  .a{align-self:flex-end;background:var(--cream);border-radius:18px 18px 4px 18px;padding:10px 14px;max-width:85%;font-size:15px;line-height:1.5}
+  .wait{color:#aaa;font-size:14px}
+  form{display:flex;gap:8px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid #eee}
+  input{flex:1;border:1px solid #ddd;border-radius:22px;padding:12px 16px;font-size:16px;outline:none}
+  input:focus{border-color:var(--pink)}
+  button{border:0;background:var(--pink);color:#fff;border-radius:22px;padding:0 18px;font-size:15px;font-weight:700}
+  button:disabled{opacity:.5}
+</style>
+</head>
+<body>
+<div class="app">
+  <header><b>FAxiMILY</b><span id="meta">1995 · 어머니</span></header>
+  <div id="log"></div>
+  <form id="f"><input id="t" placeholder="기억나는 대로 편하게 말씀해 주세요" autocomplete="off"><button id="s">보내기</button></form>
+</div>
+<script>
+const YEAR = 1995, WHO = "mom";
+const log = document.getElementById("log"), t = document.getElementById("t"), s = document.getElementById("s");
+const msgs = [];
+function add(cls, text){ const d=document.createElement("div"); d.className=cls; d.textContent=text; log.appendChild(d); log.scrollTop=log.scrollHeight; return d; }
+async function turn(){
+  s.disabled = true;
+  const w = add("wait","…");
+  try{
+    const r = await fetch("/api/chat",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({messages:msgs,year:YEAR,who:WHO})});
+    const j = await r.json();
+    w.remove();
+    if(!r.ok) throw new Error(j.error||"오류");
+    msgs.push({role:"assistant",content:j.reply});
+    add("q", j.reply);
+  }catch(e){ w.textContent = "잠깐 연결이 끊겼어요: " + e.message; }
+  s.disabled = false; t.focus();
+}
+document.getElementById("f").addEventListener("submit",e=>{
+  e.preventDefault();
+  const v=t.value.trim(); if(!v) return;
+  t.value=""; msgs.push({role:"user",content:v}); add("a",v); turn();
+});
+msgs.push({role:"user",content:"안녕하세요, 이야기를 시작할게요."});
+turn();
+</script>
+</body>
+</html>
