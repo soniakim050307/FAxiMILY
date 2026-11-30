@@ -37,7 +37,7 @@ module.exports = async (req, res) => {
       body: JSON.stringify({ model: MODEL, max_tokens: 300, system: systemPrompt(year, body.who), messages: msgs }),
     });
     const data = await r.json();
-    if (!r.ok) return res.status(502).json({ error: data?.error?.message || "Claude 호출 실패" });
+    if (!r.ok) return res.status(502).json({ error: (data?.error?.message || "Claude 호출 실패") + (r.status === 401 ? ` (서버가 받은 키: ${key.slice(0, 11)}… 길이 ${key.length})` : "") });
     const text = (data.content || []).filter((b) => b.type === "text").map((b) => b.text).join("").trim();
     return res.status(200).json({ reply: text });
   } catch (e) {
