@@ -59,6 +59,9 @@ textarea.in{height:96px;padding:14px 18px;border-radius:22px;resize:none}
 .prog{align-self:flex-start;display:flex;align-items:center;gap:10px;height:34px;padding:0 14px;border-radius:17px;border:1px solid var(--line);font-size:13px;color:#4A4338}
 .prog i{width:7px;height:7px;border-radius:4px;background:rgba(31,31,31,.18);display:inline-block;margin-right:4px}
 .prog i.on{background:var(--pink)}
+.fin{width:100%;height:48px;border-radius:24px;border:1px solid rgba(201,40,95,.3);background:#FFF5F8;display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 18px;font-size:14px;color:#4A4338;animation:slide .25s ease-out}
+.fin span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fin b{flex:none;white-space:nowrap;height:34px;padding:0 14px;border-radius:17px;background:linear-gradient(135deg,var(--pink2),var(--pink));color:#fff;font-size:14px;display:flex;align-items:center;box-shadow:0 4px 10px rgba(201,40,95,.3)}
 .bar{padding:10px 16px calc(14px + env(safe-area-inset-bottom))}
 .pill{height:64px;border-radius:32px;border:1px solid var(--line);background:#fff;box-shadow:0 8px 24px rgba(70,50,60,.1);padding:0 8px 0 18px;display:flex;align-items:center;gap:8px}
 .pill input{flex:1;min-width:0;height:44px;border:0;outline:0;background:transparent;font-size:16px;font-family:inherit}
@@ -177,10 +180,11 @@ textarea.in{height:96px;padding:14px 18px;border-radius:22px;resize:none}
   <div class="top">
     <button class="circle" id="menu" aria-label="메뉴" style="position:relative"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F1F1F" stroke-width="2" stroke-linecap="round"><path d="M4 8h16M4 16h10"/></svg><span class="dot"></span></button>
     <div class="tg"><button class="on" data-tab="chat">대화</button><button data-tab="rec">기록</button></div>
-    <div class="r"><button class="done" id="finish">마치기<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C9285F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></button></div>
+    <span></span>
   </div>
   <div id="log"></div>
   <div class="bar">
+    <div id="fbar" style="display:none;margin-bottom:10px"><button type="button" class="fin" id="finish"><span id="ftxt"></span><b>마치기<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="display:inline;vertical-align:-3px;margin-left:4px"><path d="M5 12l5 5 9-10"/></svg></b></button></div>
     <div id="tbar"><form class="pill" id="f"><input id="t" placeholder="말하거나 적어 주세요" autocomplete="off"><button type="button" class="rnd dark" id="micBtn" aria-label="말하기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button><button type="submit" class="rnd pink" id="sendBtn" aria-label="보내기" style="display:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></form></div>
     <div id="vbar"><div class="pill" style="padding-left:14px;gap:10px"><div class="orb" style="width:44px;height:44px;flex:none"><div class="in" style="transform:scale(.21)"><div class="br"><div class="g"></div><div class="b b1"></div><div class="b b2"></div><div class="b b3"></div></div></div></div><div class="vst" id="vst">듣고 있어요</div><button class="rnd plain" id="expand" aria-label="크게 보기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5F564A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button><button class="rnd soft" id="mute" aria-label="음소거"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F1F1F" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/><path id="slash" d="M4 4l16 16" style="display:none"/></svg></button><button class="rnd dark" id="vend" aria-label="음성 끝내기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
   </div>
@@ -290,8 +294,7 @@ function startApp() {
   $("#pname").textContent = profile.name;
   $("#psub").textContent = isParent() ? `${profile.year} · ${profile.age ? "스물" : ""}`.replace(" · 스물", " · " + profile.age + "살 무렵") : `${whoWord()}와의 기억`;
   $("#psub").textContent = isParent() ? `${profile.year} · 자녀가 ${profile.age}살인 해` : `${whoWord()}와의 기억 · ${profile.year}`;
-  $("#finish").style.display = isParent() ? "" : "none";
-  $("#rtitle").textContent = isParent() ? "그 시절의 흔적 남기기" : `${whoWord()}와의 흔적을 남겨 주세요`;
+    $("#rtitle").textContent = isParent() ? "그 시절의 흔적 남기기" : `${whoWord()}와의 흔적을 남겨 주세요`;
   $("#rsub").textContent = isParent() ? "있으면 답장이 더 그때처럼 나와요" : "함께한 일이나 받은 편지를 적어 두면 이야기를 더 잘 이어요.";
   $("#rwhen").placeholder = isParent() ? "예) 1995년 겨울, 첫 월급 받을 즈음" : "예) 열 살 여름, 바닷가";
   newChat(); renderRec(); show("chat");
@@ -337,10 +340,13 @@ function addBubble(cls, text, quiet) {
 }
 function progress() {
   let p = $(".prog", log); if (p) p.remove();
-  if (!isParent()) return;
   const u = cur.msgs.filter(m => m.role === "user").length;
+  const ready = u >= 3;
+  $("#fbar").style.display = ready ? "block" : "none";
+  $("#ftxt").textContent = isParent() ? "이야기가 충분해요. 그림을 받아볼까요?" : "이야기가 쌓였어요. 마칠까요?";
+  if (!isParent() || ready) return;
   p = document.createElement("div"); p.className = "prog";
-  p.innerHTML = `<span><i class="${u > 0 ? "on" : ""}"></i><i class="${u > 1 ? "on" : ""}"></i><i class="${u > 2 ? "on" : ""}"></i></span>` + (u >= 3 ? "이야기가 충분해요. 마치면 그림이 그려져요" : `이야기 ${3 - u}번 더 하면 오늘의 그림이 그려져요`);
+  p.innerHTML = `<span><i class="${u > 0 ? "on" : ""}"></i><i class="${u > 1 ? "on" : ""}"></i><i class="${u > 2 ? "on" : ""}"></i></span>이야기 ${3 - u}번 더 하면 마칠 수 있어요`;
   log.appendChild(p);
 }
 function saveCur() {
@@ -353,6 +359,7 @@ function saveCur() {
 async function ask(userText) {
   if (busy) return; busy = true;
   cur.msgs.push({ role: "user", content: userText });
+  const ch = $(".chips", log); if (ch) ch.remove();
   addBubble("a", userText); progress();
   const w = addBubble("wait", "…");
   setStatus("생각하고 있어요");
@@ -432,7 +439,7 @@ function closeFull() { full = false; show("chat"); }
 $("#expand").onclick = openFull;
 $("#vchat").onclick = closeFull;
 $("#vclose").onclick = () => { stopVoice(); };
-$("#vdone").onclick = () => { stopVoice(); if (isParent()) $("#finish").click(); else { saveCur(); toast("이야기를 저장했어요"); newChat(); } };
+$("#vdone").onclick = () => { stopVoice(); if (cur.msgs.length) $("#finish").click(); };
 
 /* ---------- 메뉴 · 기록 ---------- */
 function openDrawer() { renderDrawer(); $("#drawer").classList.add("on"); }
