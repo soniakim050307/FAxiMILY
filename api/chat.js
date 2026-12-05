@@ -19,7 +19,8 @@ function systemPrompt(year, who, role, notes, child) {
 - 답변을 한 줄로 따뜻하게 받아준 뒤, 그 시절의 장면(장소, 소리, 음식, 사람, 물건)으로 이어서 묻습니다.
 - 평가하거나 훈계하지 않습니다. 모르는 사실을 지어내지 않습니다.
 - 존댓말을 씁니다. 이모지는 쓰지 않습니다.
-- 말하기 싫은 주제는 넘어가도 된다고 부드럽게 말해줍니다.${memo}`;
+- 말하기 싫은 주제는 넘어가도 된다고 부드럽게 말해줍니다.
+- 그림으로 그릴 만한 장면이 충분히 모였다고 판단되면(구체적인 장면 하나에 사람·장소·사물·감정 중 서너 가지가 나왔을 때. 보통 사용자 답변 세 번에서 다섯 번 사이), 새 질문 없이 따뜻한 한 문장으로 이야기를 마무리하고 답변 맨 끝에 [[READY]] 를 정확히 붙입니다. 아직 부족하면 붙이지 않습니다.${memo}`;
 }
 
 module.exports = async (req, res) => {
@@ -45,8 +46,9 @@ module.exports = async (req, res) => {
     const data = await r.json();
     if (!r.ok) return res.status(502).json({ error: (data?.error?.message || "Claude 호출 실패") + (r.status === 401 ? ` (서버가 받은 키: ${key.slice(0, 11)}… 길이 ${key.length})` : "") });
     const text = (data.content || []).filter((b) => b.type === "text").map((b) => b.text).join("").trim();
-    if (!text) return res.status(502).json({ error: "빈 답변 (stop=" + data.stop_reason + ", blocks=" + (data.content || []).map((b) => b.type).join(",") + ")" });
-    return res.status(200).json({ reply: text });
+    if (!text.replace(/\[\[READY\]\]/g, "").trim()) return res.status(502).json({ error: "빈 답변 (stop=" + data.stop_reason + ", blocks=" + (data.content || []).map((b) => b.type).join(",") + ")" });
+    const ready = /\[\[READY\]\]/.test(text);
+    return res.status(200).json({ reply: text.replace(/\s*\[\[READY\]\]\s*/g, "").trim(), ready });
   } catch (e) {
     return res.status(500).json({ error: String(e.message || e) });
   }

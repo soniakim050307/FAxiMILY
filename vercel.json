@@ -1,1 +1,1 @@
-{ "outputDirectory": "public" }
+{ "outputDirectory": "public", "functions": { "api/draw.js": { "maxDuration": 60 }, "api/chat.js": { "maxDuration": 30 } } }

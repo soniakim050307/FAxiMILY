@@ -120,6 +120,14 @@ textarea.in{height:96px;padding:14px 18px;border-radius:22px;resize:none}
 .prof{margin-top:auto;display:flex;align-items:center;gap:12px;height:60px;padding:0 14px 0 8px;border:1px solid var(--line);border-radius:30px;background:#fff;box-shadow:0 4px 14px rgba(70,50,60,.06)}
 .prof .av{width:44px;height:44px;border-radius:22px;background:#F3EFEA;display:flex;align-items:center;justify-content:center;font-weight:700}
 
+/* art */
+.artcard{width:100%;aspect-ratio:1/1;border:1px solid var(--line);border-radius:28px;background:#fff;box-shadow:0 12px 32px rgba(70,50,60,.12);padding:14px;transform:rotate(-1deg)}
+.artcard img{width:100%;height:100%;display:block;object-fit:contain}
+.gt{aspect-ratio:1/1;border:1px solid var(--line);border-radius:22px;background:#fff;box-shadow:0 6px 18px rgba(70,50,60,.08);padding:8px;display:block;width:100%}
+.gt img{width:100%;height:100%;display:block;object-fit:contain}
+.gt.nx{border-style:dashed;box-shadow:none;display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;color:#8A8270;line-height:1.4}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.lnk{border:0;background:transparent;font-size:14px;color:var(--sub);text-decoration:underline;height:40px}
 /* record */
 .card{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:0 4px 14px rgba(70,50,60,.05);margin-bottom:10px;width:100%;text-align:left}
 .card .ic{width:40px;height:40px;border-radius:20px;background:#F3EFEA;display:flex;align-items:center;justify-content:center;flex:none}
@@ -205,6 +213,16 @@ textarea.in{height:96px;padding:14px 18px;border-radius:22px;resize:none}
   </div>
 </section>
 
+<!-- ===== 그림 ===== -->
+<section class="view" id="art">
+  <div class="top"><button class="circle" id="aclose" aria-label="닫기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F1F1F" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div style="font-size:16px;font-weight:700">오늘의 그림</div><span></span></div>
+  <div class="pad" style="padding-top:22px" id="abody"></div>
+</section>
+<section class="view" id="gal">
+  <div class="top"><button class="circle" id="gback" aria-label="뒤로"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F1F1F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><div style="font-size:16px;font-weight:700">갤러리</div><span></span></div>
+  <div class="pad" style="padding-top:26px"><div class="grid" id="ggrid"></div></div>
+</section>
+
 <!-- ===== 기록 ===== -->
 <section class="view" id="rec">
   <div class="top">
@@ -230,6 +248,7 @@ textarea.in{height:96px;padding:14px 18px;border-radius:22px;resize:none}
   <div style="margin-top:20px;display:flex;flex-direction:column;gap:4px">
     <button class="newc" id="dnew"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C9285F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11a2.1 2.1 0 00-3-3L5 16l-1 4z"/></svg>새 대화</button>
     <div style="height:6px"></div>
+    <button class="mrow" id="dgal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F1F1F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>갤러리<span class="bd" id="gcnt"></span></button>
     <button class="mrow" id="drec"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F1F1F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v9a2 2 0 002 2h10a2 2 0 002-2V9M10 13h4"/></svg>기록 남기기<span class="bd" id="dcnt"></span></button>
     <button class="mrow" id="dreset"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F1F1F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>설정 · 처음부터 다시</button>
   </div>
@@ -247,6 +266,7 @@ const LS = { get(k, d) { try { return JSON.parse(localStorage.getItem("fx_" + k)
 let profile = LS.get("profile", null);
 let notes = LS.get("notes", []);
 let history = LS.get("history", []);
+let gallery = LS.get("gallery", []);
 let cur = null;                 // 현재 대화 {id,title,date,msgs}
 let busy = false;
 const isParent = () => profile && profile.role === "parent";
@@ -316,7 +336,7 @@ function greeting() {
 /* ---------- 대화 ---------- */
 const log = $("#log");
 function newChat() {
-  cur = { id: Date.now(), title: "새 대화", date: new Date().toISOString(), msgs: [] };
+  cur = { id: Date.now(), title: "새 대화", date: new Date().toISOString(), msgs: [], ready: false };
   stopVoice(); renderLog();
 }
 function renderLog() {
@@ -339,15 +359,10 @@ function addBubble(cls, text, quiet) {
   if (!quiet) log.scrollTop = log.scrollHeight; return d;
 }
 function progress() {
-  let p = $(".prog", log); if (p) p.remove();
   const u = cur.msgs.filter(m => m.role === "user").length;
-  const ready = u >= 3;
+  const ready = !!cur.ready || u >= 8;
   $("#fbar").style.display = ready ? "block" : "none";
-  $("#ftxt").textContent = isParent() ? "이야기가 충분해요. 그림을 받아볼까요?" : "이야기가 쌓였어요. 마칠까요?";
-  if (!isParent() || ready) return;
-  p = document.createElement("div"); p.className = "prog";
-  p.innerHTML = `<span><i class="${u > 0 ? "on" : ""}"></i><i class="${u > 1 ? "on" : ""}"></i><i class="${u > 2 ? "on" : ""}"></i></span>이야기 ${3 - u}번 더 하면 마칠 수 있어요`;
-  log.appendChild(p);
+  $("#ftxt").textContent = "이 이야기로 그림을 그려 볼까요?";
 }
 function saveCur() {
   if (!cur.msgs.length) return;
@@ -369,7 +384,7 @@ async function ask(userText) {
       messages: cur.msgs, year: profile.year, who: profile.who, role: profile.role, child: profile.role === "child" ? profile.name : undefined, notes: notes.map(n => (n.when ? n.when + " · " : "") + n.text) }) });
     const j = await r.json();
     if (!r.ok) throw new Error(j.error || "오류");
-    reply = j.reply;
+    reply = j.reply; if (j.ready) cur.ready = true;
     w.remove(); cur.msgs.push({ role: "assistant", content: reply }); addBubble("q", reply); progress(); saveCur();
   } catch (e) { w.textContent = "잠깐 연결이 끊겼어요: " + e.message; cur.msgs.pop(); }
   busy = false;
@@ -380,7 +395,7 @@ function upd() { const has = $("#t").value.trim().length > 0; $("#sendBtn").styl
 $("#t").addEventListener("input", upd);
 $("#f").addEventListener("submit", e => { e.preventDefault(); const v = $("#t").value.trim(); if (!v) return; $("#t").value = ""; upd(); ask(v); });
 upd();
-$("#finish").onclick = () => { saveCur(); if (!cur.msgs.length) return toast("이야기를 조금 나눈 뒤에 마칠 수 있어요"); toast("오늘의 이야기를 저장했어요"); newChat(); };
+$("#finish").onclick = () => { if (!cur.msgs.length) return toast("이야기를 조금 나눈 뒤에 마칠 수 있어요"); stopVoice(); saveCur(); draw(); };
 
 /* ---------- 음성 ---------- */
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -441,6 +456,47 @@ $("#vchat").onclick = closeFull;
 $("#vclose").onclick = () => { stopVoice(); };
 $("#vdone").onclick = () => { stopVoice(); if (cur.msgs.length) $("#finish").click(); };
 
+/* ---------- 그림 ---------- */
+const svgUrl = svg => "data:image/svg+xml;charset=utf-8," + encodeURIComponent(/xmlns=/.test(svg) ? svg : svg.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"'));
+let drawing = false;
+async function draw() {
+  if (drawing) return; drawing = true; const conv = cur;
+  show("art");
+  $("#abody").innerHTML = `<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:34px">
+    <div class="orb listening" style="width:140px;height:140px"><div class="in" style="transform:scale(.6)"><div class="br"><div class="g"></div><div class="b b1"></div><div class="b b2"></div><div class="b b3"></div></div></div></div>
+    <div><div style="font-size:20px;font-weight:700;line-height:1.5">이야기를 그림으로<br>옮기고 있어요</div><p class="p" style="margin-top:10px">30초쯤 걸려요</p></div></div>`;
+  try {
+    const r = await fetch("/api/draw", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ messages: conv.msgs, year: profile.year, who: profile.who, role: profile.role, notes: notes.map(n => n.text) }) });
+    const j = await r.json(); if (!r.ok) throw new Error(j.error || "오류");
+    const item = { id: conv.id, title: j.title, caption: j.caption, svg: j.svg, date: new Date().toISOString(), year: profile.year };
+    gallery = gallery.filter(g => g.id !== item.id); gallery.unshift(item); LS.set("gallery", gallery);
+    showArt(item, true);
+  } catch (e) {
+    $("#abody").innerHTML = `<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px"><div style="font-size:18px;font-weight:700">그림이 잘 안 그려졌어요</div><p class="p">${String(e.message).replace(/[<>]/g, "")}</p><button class="btn" id="aretry" style="padding:0 28px">다시 그리기</button></div>`;
+    $("#aretry").onclick = () => { drawing = false; cur = conv; draw(); };
+  }
+  drawing = false;
+}
+function showArt(it, fresh) {
+  const d = new Date(it.date);
+  $("#abody").innerHTML = `<div style="padding:6px 6px 0"><div class="artcard"><img alt=""></div></div>
+    <div style="text-align:center;margin-top:26px"><div style="font-size:22px;font-weight:700" id="atitle"></div><p class="p" style="margin-top:8px;font-size:15px" id="acap"></p>
+    <p class="p" style="margin-top:10px;font-size:12px;font-family:'Space Grotesk'">${d.getMonth() + 1}.${d.getDate()} · ${it.year}</p></div>
+    <div class="foot"><button class="btn" id="anew">${fresh ? "새 대화 시작하기" : "닫기"}</button><button class="btn ghost" id="agal">갤러리에서 보기</button></div>`;
+  $("#abody img").src = svgUrl(it.svg); $("#atitle").textContent = it.title; $("#acap").textContent = it.caption;
+  $("#anew").onclick = () => { if (fresh) { newChat(); show("chat"); } else show("gal"); };
+  $("#agal").onclick = openGallery; show("art");
+}
+function openGallery() {
+  const g = $("#ggrid"); g.innerHTML = "";
+  gallery.forEach(it => { const b = document.createElement("button"); b.className = "gt"; b.style.cssText = "cursor:pointer"; const im = document.createElement("img"); im.alt = it.title; im.src = svgUrl(it.svg); b.appendChild(im); b.onclick = () => showArt(it, false); g.appendChild(b); });
+  const n = document.createElement("div"); n.className = "gt nx"; n.innerHTML = gallery.length ? "다음 그림" : "첫 그림을<br>기다려요"; g.appendChild(n);
+  show("gal");
+}
+$("#gback").onclick = () => show("chat");
+$("#aclose").onclick = () => { if (drawing) return; newChat(); show("chat"); };
+$("#dgal").onclick = () => { closeDrawer(); openGallery(); };
+
 /* ---------- 메뉴 · 기록 ---------- */
 function openDrawer() { renderDrawer(); $("#drawer").classList.add("on"); }
 function closeDrawer() { $("#drawer").classList.remove("on"); }
@@ -452,13 +508,14 @@ function renderDrawer() {
     b.innerHTML = `<span></span><span>${dt.getMonth() + 1}.${dt.getDate()}</span>`; b.firstChild.textContent = h.title;
     b.onclick = () => { cur = JSON.parse(JSON.stringify(h)); stopVoice(); renderLog(); closeDrawer(); show("chat"); }; d.appendChild(b);
   });
+  $("#gcnt").textContent = gallery.length || "";
   $("#dcnt").textContent = isParent() && !notes.length ? "●" : "";
 }
 $("#menu").onclick = $("#menu2").onclick = openDrawer;
 $("#dclose").onclick = $("#shade").onclick = closeDrawer;
 $("#dnew").onclick = () => { saveCur(); newChat(); closeDrawer(); show("chat"); };
 $("#drec").onclick = () => { closeDrawer(); show("rec"); };
-$("#dreset").onclick = () => { if (confirm("저장된 대화와 기록을 모두 지우고 처음부터 다시 시작할까요?")) { ["profile", "notes", "history"].forEach(k => localStorage.removeItem("fx_" + k)); location.reload(); } };
+$("#dreset").onclick = () => { if (confirm("저장된 대화와 기록을 모두 지우고 처음부터 다시 시작할까요?")) { ["profile", "notes", "history", "gallery"].forEach(k => localStorage.removeItem("fx_" + k)); location.reload(); } };
 $$("[data-tab]").forEach(b => b.onclick = () => { if (b.dataset.tab === "rec") show("rec"); else { stopVoice(); show("chat"); } });
 function chkRec() { $("#rsave").disabled = !$("#rtxt").value.trim(); }
 $("#rtxt").addEventListener("input", chkRec);
