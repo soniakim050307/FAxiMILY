@@ -297,8 +297,14 @@ function startApp() {
   newChat(); renderRec(); show("chat");
 }
 function suggestions() {
-  return isParent() ? ["첫 월급으로 무엇을 사셨어요?", "그해 출근길은 어땠어요?", "기억이 잘 안 나요"]
-    : ["같이 간 바다", `${whoWord()}가 해준 도시락`, "혼났던 날"];
+  return isParent() ? [
+    { l: "첫 월급으로 무엇을 사셨어요?", q: "첫 월급으로 무엇을 사셨어요?" },
+    { l: "그해 출근길은 어땠어요?", q: "그해 출근길은 어땠어요? 어떤 풍경이 기억나세요?" },
+    { l: "기억이 잘 안 나요", user: true }]
+  : [
+    { l: "같이 간 바다", q: "같이 바다에 갔던 날이 있었군요. 그날 가장 먼저 떠오르는 장면이 뭐예요?" },
+    { l: `${whoWord()}가 해준 도시락`, q: `${whoWord()}가 해준 도시락 이야기를 들려주세요. 어떤 반찬이 들어 있었나요?` },
+    { l: "혼났던 날", q: "혼났던 날이 기억나네요. 그날 무슨 일이 있었는지 편하게 말해 주세요." }];
 }
 function greeting() {
   return isParent() ? `${profile.year}년,\n잠깐 돌아가 볼게요.\n어디서부터 시작할까요?` : `${whoWord()}와 함께한 날 중\n가장 오래 남은 하루는\n언제예요?`;
@@ -317,7 +323,9 @@ function renderLog() {
   cur.msgs.forEach(m => addBubble(m.role === "user" ? "a" : "q", m.content, true));
   if (!cur.msgs.length) {
     const c = document.createElement("div"); c.className = "chips";
-    suggestions().forEach(s => { const b = document.createElement("button"); b.textContent = s; b.onclick = () => { $("#t").value = s; $("#t").focus(); upd(); }; c.appendChild(b); });
+    suggestions().forEach(s => { const b = document.createElement("button"); b.textContent = s.l; b.onclick = () => {
+      if (s.user) return ask(s.l);
+      cur.msgs.push({ role: "assistant", content: s.q }); renderLog(); $("#t").focus(); }; c.appendChild(b); });
     log.appendChild(c);
   }
   progress(); log.scrollTop = log.scrollHeight;
