@@ -3,58 +3,462 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>FAxiMILY · 대화</title>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<title>FAxiMILY</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
-  :root{--pink:#C9285F;--cream:#F5F0E8;--ink:#1F1F1F}
-  *{box-sizing:border-box}
-  body{margin:0;background:#fff;color:var(--ink);font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
-  .app{max-width:430px;margin:0 auto;height:100dvh;display:flex;flex-direction:column}
-  header{padding:18px 20px 12px;display:flex;justify-content:space-between;align-items:baseline}
-  header b{font-family:"Space Grotesk",sans-serif;letter-spacing:.02em}
-  header span{font-size:13px;color:#8a8a8a}
-  #log{flex:1;overflow-y:auto;padding:8px 20px 16px;display:flex;flex-direction:column;gap:14px}
-  .q{font-size:20px;font-weight:700;line-height:1.4}
-  .a{align-self:flex-end;background:var(--cream);border-radius:18px 18px 4px 18px;padding:10px 14px;max-width:85%;font-size:15px;line-height:1.5}
-  .wait{color:#aaa;font-size:14px}
-  form{display:flex;gap:8px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid #eee}
-  input{flex:1;border:1px solid #ddd;border-radius:22px;padding:12px 16px;font-size:16px;outline:none}
-  input:focus{border-color:var(--pink)}
-  button{border:0;background:var(--pink);color:#fff;border-radius:22px;padding:0 18px;font-size:15px;font-weight:700}
-  button:disabled{opacity:.5}
+:root{--pink:#C9285F;--pink2:#E8567F;--ink:#1F1F1F;--sub:#5F564A;--line:rgba(60,45,55,.12);--cream:#F6F3EF}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:#fff;color:var(--ink);font-family:"Noto Sans KR",-apple-system,"Apple SD Gothic Neo",sans-serif}
+button{font-family:inherit;cursor:pointer;color:inherit}
+.app{position:relative;max-width:430px;margin:0 auto;height:100dvh;overflow:hidden;background:#fff}
+.view{position:absolute;inset:0;display:none;flex-direction:column}
+.view.on{display:flex}
+.circle{flex:none;width:44px;height:44px;border-radius:22px;border:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(70,50,60,.07)}
+svg{display:block}
+.btn{height:56px;border:0;border-radius:28px;background:linear-gradient(135deg,var(--pink2),var(--pink));color:#fff;font-size:17px;font-weight:700;box-shadow:0 8px 20px rgba(201,40,95,.3)}
+.btn:disabled{opacity:.4;box-shadow:none}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+h1{font-size:26px;line-height:1.35;margin:0;letter-spacing:-.01em}
+.p{font-size:14px;line-height:1.55;color:var(--sub);margin:0}
+label.f{display:block;font-size:13px;font-weight:700;margin:18px 0 8px}
+.in{width:100%;height:52px;border:1px solid var(--line);border-radius:26px;padding:0 18px;font-size:16px;font-family:inherit;outline:none;background:#fff}
+.in:focus{border-color:var(--pink)}
+textarea.in{height:96px;padding:14px 18px;border-radius:22px;resize:none}
+.seg{display:flex;gap:10px}
+.seg button{flex:1;height:52px;border-radius:26px;border:1px solid var(--line);background:#fff;font-size:16px;font-weight:700}
+.seg button.on{background:linear-gradient(135deg,var(--pink2),var(--pink));color:#fff;border-color:transparent}
+.pad{padding:54px 22px 28px;display:flex;flex-direction:column;flex:1;min-height:0;overflow-y:auto}
+.foot{margin-top:auto;padding-top:22px;display:flex;flex-direction:column;gap:10px}
+.dots{display:flex;gap:6px;margin-bottom:22px}
+.dots i{width:22px;height:4px;border-radius:2px;background:rgba(31,31,31,.12)}
+.dots i.on{background:var(--pink)}
+.logo{height:26px;display:block;margin-bottom:26px}
+.check{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.5}
+.check input{margin-top:3px;width:18px;height:18px;accent-color:var(--pink)}
+
+/* top bar */
+.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:calc(14px + env(safe-area-inset-top)) 16px 0}
+.top .r{justify-self:end}
+.tg{display:flex;gap:2px;padding:3px;border-radius:22px;border:1px solid var(--line);background:#fff;box-shadow:0 4px 14px rgba(70,50,60,.07)}
+.tg button{width:68px;height:36px;border-radius:18px;border:0;background:transparent;font-size:14px;font-weight:700;color:#4A4338}
+.tg button.on{background:linear-gradient(135deg,var(--pink2),var(--pink));color:#fff;box-shadow:0 4px 10px rgba(201,40,95,.3)}
+.done{height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;gap:5px;box-shadow:0 4px 14px rgba(70,50,60,.07)}
+.dot{position:absolute;right:9px;top:9px;width:7px;height:7px;border-radius:4px;background:var(--pink)}
+
+/* chat */
+#log{flex:1;min-height:0;overflow-y:auto;padding:26px 22px 14px;display:flex;flex-direction:column;gap:14px}
+#log .sp{flex:1}
+.q0{font-size:23px;font-weight:700;line-height:1.4;letter-spacing:-.01em;white-space:pre-line}
+.q{max-width:90%;font-size:17px;line-height:1.6;white-space:pre-wrap}
+.a{align-self:flex-end;max-width:80%;padding:12px 16px;border-radius:22px 22px 6px 22px;font-size:16px;line-height:1.55;background:var(--cream);border:1px solid var(--line);box-shadow:0 2px 10px rgba(60,45,55,.07);white-space:pre-wrap}
+.a.live{background:#FFF5F8;border-color:rgba(201,40,95,.35)}
+.wait{color:#aaa;font-size:15px}
+.chips{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:20px;padding:12px 16px;font-size:15px;text-align:left;box-shadow:0 2px 10px rgba(70,50,60,.05)}
+.prog{align-self:flex-start;display:flex;align-items:center;gap:10px;height:34px;padding:0 14px;border-radius:17px;border:1px solid var(--line);font-size:13px;color:#4A4338}
+.prog i{width:7px;height:7px;border-radius:4px;background:rgba(31,31,31,.18);display:inline-block;margin-right:4px}
+.prog i.on{background:var(--pink)}
+.bar{padding:10px 16px calc(14px + env(safe-area-inset-bottom))}
+.pill{height:64px;border-radius:32px;border:1px solid var(--line);background:#fff;box-shadow:0 8px 24px rgba(70,50,60,.1);padding:0 8px 0 18px;display:flex;align-items:center;gap:8px}
+.pill input{flex:1;min-width:0;height:44px;border:0;outline:0;background:transparent;font-size:16px;font-family:inherit}
+.rnd{flex:none;width:48px;height:48px;border-radius:24px;border:0;display:flex;align-items:center;justify-content:center}
+.rnd.dark{background:#1F1F1F;color:#fff;box-shadow:0 6px 14px rgba(0,0,0,.2)}
+.rnd.pink{background:linear-gradient(135deg,var(--pink2),var(--pink));color:#fff;box-shadow:0 6px 14px rgba(201,40,95,.35)}
+.rnd.soft{background:var(--cream)}
+.rnd.plain{background:transparent;width:44px;height:44px}
+#vbar{display:none}
+.voice #tbar{display:none}.voice #vbar{display:block}
+.vst{flex:1;min-width:0;font-size:15px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* orb */
+.orb{position:relative}
+.orb .in{position:absolute;left:50%;top:50%;width:230px;height:230px;margin:-115px 0 0 -115px}
+.orb .br{position:absolute;inset:0;animation:breathe 4.5s ease-in-out infinite}
+.listening .orb .br{animation-duration:1.8s}
+.orb .b{position:absolute;filter:blur(6px)}
+.orb .g{position:absolute;inset:-26px;border-radius:50%;background:radial-gradient(circle,rgba(232,86,127,.45),rgba(232,86,127,0) 68%);filter:blur(14px);animation:glowp 3s ease-in-out infinite}
+.orb .b1{left:20px;top:20px;width:190px;height:190px;background:linear-gradient(135deg,#FFB38A,#E8567F 55%,#C9285F);animation:morph 8s ease-in-out infinite,spin 15s linear infinite}
+.orb .b2{left:30px;top:34px;width:170px;height:170px;background:linear-gradient(200deg,#B79CFF,#FF7FA6 70%,rgba(255,127,166,0));filter:blur(9px);opacity:.85;animation:morph 6s ease-in-out infinite reverse,spinr 12s linear infinite}
+.orb .b3{left:52px;top:40px;width:120px;height:120px;background:radial-gradient(circle at 35% 30%,#fff,rgba(255,255,255,0) 62%);filter:blur(8px);opacity:.8;animation:morph 5s ease-in-out infinite,spin 18s linear infinite}
+.listening .orb .b1{animation-duration:4s,8s}.listening .orb .b2{animation-duration:3s,6s}
+.muted .orb{filter:grayscale(1);opacity:.45}.muted .orb *{animation-play-state:paused!important}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@keyframes morph{0%,100%{border-radius:42% 58% 62% 38%/45% 40% 60% 55%}33%{border-radius:62% 38% 45% 55%/55% 62% 38% 45%}66%{border-radius:48% 52% 38% 62%/38% 55% 45% 62%}}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes spinr{to{transform:rotate(-360deg)}}
+@keyframes glowp{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:.95;transform:scale(1.15)}}
+@keyframes blinkv{0%,100%{opacity:1}50%{opacity:0}}
+.cur{display:inline-block;width:2px;height:1em;margin-left:3px;vertical-align:-2px;background:var(--pink);animation:blinkv 1s infinite}
+
+/* full orb */
+#vfull .center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 30px;text-align:center}
+#vfull .cap{margin-top:56px;font-size:23px;font-weight:700;line-height:1.45;white-space:pre-line;min-height:110px}
+#vfull .cap.small{font-size:15px;color:#8A8270;font-weight:400}
+#vfull .hint{margin-top:10px;font-size:13px;color:#8A8270}
+.ctl{display:flex;justify-content:space-between;padding:0 24px calc(38px + env(safe-area-inset-bottom))}
+.ctl div{display:flex;flex-direction:column;align-items:center;gap:8px;width:84px;font-size:12px;color:var(--sub)}
+.ctl .c{width:60px;height:60px;border-radius:30px;border:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center}
+.ctl .c.dark{background:#1F1F1F;border:0;color:#fff}
+
+/* drawer */
+#drawer{position:absolute;inset:0;z-index:20;display:none}
+#drawer.on{display:block}
+#drawer .shade{position:absolute;inset:0;background:rgba(31,25,35,.22)}
+#drawer .panel{position:absolute;left:0;top:0;bottom:0;width:322px;max-width:86%;background:#fff;border-radius:0 36px 36px 0;padding:calc(20px + env(safe-area-inset-top)) 14px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;box-shadow:12px 0 40px rgba(60,45,55,.18);animation:slide .22s ease-out}
+@keyframes slide{from{transform:translateX(-30px);opacity:0}}
+.mrow{display:flex;align-items:center;gap:14px;height:52px;padding:0 14px;border:0;background:transparent;font-size:16px;border-radius:26px;width:100%;text-align:left}
+.mrow:active{background:var(--cream)}
+.mrow .bd{margin-left:auto;color:var(--pink);font-family:"Space Grotesk";font-weight:700;font-size:14px}
+.newc{display:flex;align-items:center;gap:12px;height:52px;padding:0 16px;border:1px solid var(--line);background:#fff;border-radius:26px;font-size:16px;font-weight:700;width:100%;box-shadow:0 4px 14px rgba(70,50,60,.06)}
+.lab{margin:34px 0 6px;padding:0 14px;font-size:12px;font-weight:700;color:var(--sub)}
+.rec{display:flex;justify-content:space-between;gap:10px;height:44px;align-items:center;padding:0 14px;border:0;background:transparent;font-size:15px;width:100%;text-align:left;border-radius:22px}
+.rec span:first-child{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.rec span:last-child{flex:none;font-family:"Space Grotesk";font-size:12px;color:#8A4A60}
+.prof{margin-top:auto;display:flex;align-items:center;gap:12px;height:60px;padding:0 14px 0 8px;border:1px solid var(--line);border-radius:30px;background:#fff;box-shadow:0 4px 14px rgba(70,50,60,.06)}
+.prof .av{width:44px;height:44px;border-radius:22px;background:#F3EFEA;display:flex;align-items:center;justify-content:center;font-weight:700}
+
+/* record */
+.card{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:0 4px 14px rgba(70,50,60,.05);margin-bottom:10px;width:100%;text-align:left}
+.card .ic{width:40px;height:40px;border-radius:20px;background:#F3EFEA;display:flex;align-items:center;justify-content:center;flex:none}
+.card b{display:block;font-size:16px}.card small{display:block;font-size:12px;color:var(--sub);margin-top:2px}
+.list{border:1px solid var(--line);border-radius:20px;padding:0 16px;box-shadow:0 4px 14px rgba(70,50,60,.05)}
+.list div{display:flex;justify-content:space-between;gap:10px;min-height:46px;align-items:center;font-size:14px;padding:10px 0}
+.list div+div{border-top:1px solid var(--line)}
+.list small{flex:none;font-family:"Space Grotesk";font-size:12px;color:var(--sub)}
+.toast{position:absolute;left:50%;bottom:110px;transform:translateX(-50%);background:#1F1F1F;color:#fff;padding:10px 16px;border-radius:20px;font-size:14px;z-index:50;opacity:0;pointer-events:none;transition:opacity .2s;max-width:86%;text-align:center}
+.toast.on{opacity:1}
 </style>
 </head>
 <body>
-<div class="app">
-  <header><b>FAxiMILY</b><span id="meta">1995 · 어머니</span></header>
+<div class="app" id="app">
+
+<!-- ===== 가입 ===== -->
+<section class="view" id="s1"><div class="pad">
+  <img class="logo" src="logo.jpg" alt="FAxiMILY" onerror="this.style.display='none'">
+  <div class="dots"><i class="on"></i><i></i><i></i></div>
+  <h1>지금 내 나이였던<br>부모님께 편지를 보내요</h1>
+  <p class="p" style="margin-top:12px">먼저, 어느 쪽이신가요?</p>
+  <div style="margin-top:26px;display:flex;flex-direction:column;gap:12px">
+    <button class="card" data-role="child"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F1F1F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></span><span><b>자녀예요</b><small>부모님께 편지를 보내고 싶어요</small></span></button>
+    <button class="card" data-role="parent"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F1F1F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 11c0 5.5-7 10-7 10z"/></svg></span><span><b>부모예요</b><small>그 시절 이야기를 들려드릴게요</small></span></button>
+  </div>
+</div></section>
+
+<section class="view" id="s2"><div class="pad">
+  <div class="dots"><i class="on"></i><i class="on"></i><i></i></div>
+  <h1 id="s2t">내 이야기를<br>조금만 알려 주세요</h1>
+  <label class="f" id="l_name">이름 (또는 별명)</label>
+  <input class="in" id="name" placeholder="예) 민지" autocomplete="off">
+  <div id="rel_box">
+    <label class="f">누구와 이야기할까요?</label>
+    <div class="seg" id="relseg"><button data-who="mom" class="on">엄마</button><button data-who="dad">아빠</button></div>
+  </div>
+  <label class="f" id="l_a">지금 내 나이</label>
+  <input class="in" id="ageA" type="number" inputmode="numeric" placeholder="예) 26" min="1" max="99">
+  <label class="f" id="l_b">엄마가 태어난 해</label>
+  <input class="in" id="birthB" type="number" inputmode="numeric" placeholder="예) 1969" min="1900" max="2020">
+  <p class="p" id="yearPrev" style="margin-top:14px;min-height:22px"></p>
+  <div class="foot"><button class="btn" id="s2n" disabled>다음</button><button class="btn ghost" data-go="s1">이전</button></div>
+</div></section>
+
+<section class="view" id="s3"><div class="pad">
+  <div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></div>
+  <h1>시작하기 전에<br>확인해 주세요</h1>
+  <div style="margin-top:20px">
+    <label class="check"><input type="checkbox" class="agree"><span>나눈 이야기를 AI(Claude)가 읽고 다음 질문을 만드는 데 쓰는 것에 동의해요. (필수)</span></label>
+    <label class="check"><input type="checkbox" class="agree"><span>이 기기에 대화와 기록이 저장돼요. 언제든 설정에서 지울 수 있어요. (필수)</span></label>
+    <label class="check" style="border-bottom:1px solid var(--line)"><input type="checkbox" id="agAll"><span><b>모두 동의해요</b></span></label>
+  </div>
+  <div class="foot"><button class="btn" id="s3n" disabled>시작하기</button><button class="btn ghost" data-go="s2">이전</button></div>
+</div></section>
+
+<!-- ===== 대화 ===== -->
+<section class="view" id="chat">
+  <div class="top">
+    <button class="circle" id="menu" aria-label="메뉴" style="position:relative"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F1F1F" stroke-width="2" stroke-linecap="round"><path d="M4 8h16M4 16h10"/></svg><span class="dot"></span></button>
+    <div class="tg"><button class="on" data-tab="chat">대화</button><button data-tab="rec">기록</button></div>
+    <div class="r"><button class="done" id="finish">마치기<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C9285F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></button></div>
+  </div>
   <div id="log"></div>
-  <form id="f"><input id="t" placeholder="기억나는 대로 편하게 말씀해 주세요" autocomplete="off"><button id="s">보내기</button></form>
+  <div class="bar">
+    <div id="tbar"><form class="pill" id="f"><input id="t" placeholder="말하거나 적어 주세요" autocomplete="off"><button type="button" class="rnd dark" id="micBtn" aria-label="말하기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button><button type="submit" class="rnd pink" id="sendBtn" aria-label="보내기" style="display:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></form></div>
+    <div id="vbar"><div class="pill" style="padding-left:14px;gap:10px"><div class="orb" style="width:44px;height:44px;flex:none"><div class="in" style="transform:scale(.21)"><div class="br"><div class="g"></div><div class="b b1"></div><div class="b b2"></div><div class="b b3"></div></div></div></div><div class="vst" id="vst">듣고 있어요</div><button class="rnd plain" id="expand" aria-label="크게 보기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5F564A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button><button class="rnd soft" id="mute" aria-label="음소거"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F1F1F" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/><path id="slash" d="M4 4l16 16" style="display:none"/></svg></button><button class="rnd dark" id="vend" aria-label="음성 끝내기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
+  </div>
+</section>
+
+<!-- 큰 음성 화면 -->
+<section class="view" id="vfull">
+  <div class="top"><button class="circle" id="vclose" aria-label="닫기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F1F1F" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="done" style="font-weight:400;color:#4A4338;height:36px;border-radius:18px;font-size:13px;gap:8px"><i style="width:8px;height:8px;border-radius:4px;background:var(--pink);animation:blinkv 1.4s infinite"></i><span id="vstat">듣고 있어요</span></div><span></span></div>
+  <div class="center">
+    <div class="orb" id="bigorb" style="width:140px;height:140px;margin-top:40px"><div class="in" style="transform:scale(.6)"><div class="br"><div class="g"></div><div class="b b1"></div><div class="b b2"></div><div class="b b3"></div></div></div></div>
+    <div class="cap" id="vcap"></div>
+    <div class="hint" id="vhint"></div>
+  </div>
+  <div class="ctl">
+    <div><button class="c" id="vchat" aria-label="채팅으로 보기"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1F1F1F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></button>채팅으로 보기</div>
+    <div><button class="c" id="vmute" aria-label="음소거"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1F1F1F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button><span id="vmlab">음소거</span></div>
+    <div><button class="c dark" id="vdone" aria-label="마치기"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></button><b style="color:#1F1F1F">마치기</b></div>
+  </div>
+</section>
+
+<!-- ===== 기록 ===== -->
+<section class="view" id="rec">
+  <div class="top">
+    <button class="circle" id="menu2" aria-label="메뉴"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F1F1F" stroke-width="2" stroke-linecap="round"><path d="M4 8h16M4 16h10"/></svg></button>
+    <div class="tg"><button data-tab="chat">대화</button><button class="on" data-tab="rec">기록</button></div><span></span>
+  </div>
+  <div class="pad" style="padding-top:26px">
+    <h1 id="rtitle">그 시절의 흔적 남기기</h1>
+    <p class="p" id="rsub" style="margin-top:8px">있으면 답장이 더 그때처럼 나와요</p>
+    <label class="f">기억이나 메모</label>
+    <textarea class="in" id="rtxt" placeholder="예) 첫 월급 받던 날 카세트를 샀다"></textarea>
+    <label class="f">언제쯤인가요?</label>
+    <input class="in" id="rwhen" placeholder="예) 1995년 겨울, 첫 월급 받을 즈음">
+    <button class="btn" id="rsave" style="margin-top:18px" disabled>남기기</button>
+    <div class="lab" style="margin:26px 0 10px;padding:0">최근 남긴 기록</div>
+    <div class="list" id="rlist"></div>
+  </div>
+</section>
+
+<!-- ===== 메뉴 ===== -->
+<div id="drawer"><div class="shade" id="shade"></div><div class="panel">
+  <div style="display:flex;justify-content:space-between;align-items:center;padding:0 4px 0 6px"><img src="logo.jpg" alt="FAxiMILY" style="height:26px" onerror="this.outerHTML='<b>FAxiMILY</b>'"><button class="circle" id="dclose" aria-label="닫기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F1F1F" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div style="margin-top:20px;display:flex;flex-direction:column;gap:4px">
+    <button class="newc" id="dnew"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C9285F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11a2.1 2.1 0 00-3-3L5 16l-1 4z"/></svg>새 대화</button>
+    <div style="height:6px"></div>
+    <button class="mrow" id="drec"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F1F1F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v9a2 2 0 002 2h10a2 2 0 002-2V9M10 13h4"/></svg>기록 남기기<span class="bd" id="dcnt"></span></button>
+    <button class="mrow" id="dreset"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F1F1F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>설정 · 처음부터 다시</button>
+  </div>
+  <div class="lab">최근 대화</div>
+  <div id="dlist" style="overflow-y:auto"></div>
+  <div class="prof"><span class="av" id="pav"></span><span style="flex:1;min-width:0"><b id="pname" style="display:block;font-size:15px"></b><small id="psub" style="color:var(--sub);font-size:12px"></small></span></div>
+</div></div>
+
+<div class="toast" id="toast"></div>
 </div>
+
 <script>
-const YEAR = 1995, WHO = "mom";
-const log = document.getElementById("log"), t = document.getElementById("t"), s = document.getElementById("s");
-const msgs = [];
-function add(cls, text){ const d=document.createElement("div"); d.className=cls; d.textContent=text; log.appendChild(d); log.scrollTop=log.scrollHeight; return d; }
-async function turn(){
-  s.disabled = true;
-  const w = add("wait","…");
-  try{
-    const r = await fetch("/api/chat",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({messages:msgs,year:YEAR,who:WHO})});
-    const j = await r.json();
-    w.remove();
-    if(!r.ok) throw new Error(j.error||"오류");
-    msgs.push({role:"assistant",content:j.reply});
-    add("q", j.reply);
-  }catch(e){ w.textContent = "잠깐 연결이 끊겼어요: " + e.message; }
-  s.disabled = false; t.focus();
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const LS = { get(k, d) { try { return JSON.parse(localStorage.getItem("fx_" + k)) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem("fx_" + k, JSON.stringify(v)); } catch (e) {} } };
+let profile = LS.get("profile", null);
+let notes = LS.get("notes", []);
+let history = LS.get("history", []);
+let cur = null;                 // 현재 대화 {id,title,date,msgs}
+let busy = false;
+const isParent = () => profile && profile.role === "parent";
+const whoWord = () => (profile && profile.who === "dad") ? "아빠" : "엄마";
+
+function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove("on"), 2600); }
+function show(id) { $$(".view").forEach(v => v.classList.toggle("on", v.id === id)); }
+
+/* ---------- 가입 ---------- */
+const su = { role: "child", who: "mom" };
+$$("#s1 [data-role]").forEach(b => b.onclick = () => { su.role = b.dataset.role; prepS2(); show("s2"); });
+$$("[data-go]").forEach(b => b.onclick = () => show(b.dataset.go));
+$$("#relseg button").forEach(b => b.onclick = () => { $$("#relseg button").forEach(x => x.classList.toggle("on", x === b)); su.who = b.dataset.who; prepS2(true); });
+function prepS2(keep) {
+  const par = su.role === "parent";
+  $("#s2t").innerHTML = par ? "먼저 부모님 이야기를<br>조금만 알려 주세요" : "내 이야기를<br>조금만 알려 주세요";
+  $("#l_name").textContent = par ? "성함 (또는 불리는 이름)" : "이름 (또는 별명)";
+  $("#rel_box").style.display = par ? "none" : "block";
+  $("#l_a").textContent = par ? "자녀의 지금 나이" : "지금 내 나이";
+  $("#l_b").textContent = par ? "내가 태어난 해" : (su.who === "dad" ? "아빠가 태어난 해" : "엄마가 태어난 해");
+  if (!keep) { $("#name").value = ""; $("#ageA").value = ""; $("#birthB").value = ""; }
+  chk2();
 }
-document.getElementById("f").addEventListener("submit",e=>{
-  e.preventDefault();
-  const v=t.value.trim(); if(!v) return;
-  t.value=""; msgs.push({role:"user",content:v}); add("a",v); turn();
-});
-msgs.push({role:"user",content:"안녕하세요, 이야기를 시작할게요."});
-turn();
+function chk2() {
+  const a = +$("#ageA").value, b = +$("#birthB").value, n = $("#name").value.trim();
+  const ok = n && a >= 1 && a <= 99 && b >= 1900 && b <= 2020;
+  $("#s2n").disabled = !ok;
+  const w = su.role === "parent" ? "내가" : (su.who === "dad" ? "아빠가" : "엄마가");
+  $("#yearPrev").innerHTML = ok ? `<b style="color:var(--pink)">${b + a}년</b>, ${w} ${a}살이던 시절로 돌아가요.` : "";
+}
+["#name", "#ageA", "#birthB"].forEach(s => $(s).addEventListener("input", chk2));
+$("#s2n").onclick = () => show("s3");
+function chk3() { const all = $$(".agree"); $("#s3n").disabled = !all.every(c => c.checked); $("#agAll").checked = all.every(c => c.checked); }
+$$(".agree").forEach(c => c.onchange = chk3);
+$("#agAll").onchange = e => { $$(".agree").forEach(c => c.checked = e.target.checked); chk3(); };
+$("#s3n").onclick = () => {
+  const par = su.role === "parent", a = +$("#ageA").value, b = +$("#birthB").value;
+  profile = { role: su.role, who: par ? "mom" : su.who, name: $("#name").value.trim(), age: a, birth: b, year: b + a };
+  LS.set("profile", profile); startApp();
+};
+
+/* ---------- 앱 시작 ---------- */
+function startApp() {
+  $("#pav").textContent = profile.name.slice(0, 1);
+  $("#pname").textContent = profile.name;
+  $("#psub").textContent = isParent() ? `${profile.year} · ${profile.age ? "스물" : ""}`.replace(" · 스물", " · " + profile.age + "살 무렵") : `${whoWord()}와의 기억`;
+  $("#psub").textContent = isParent() ? `${profile.year} · 자녀가 ${profile.age}살인 해` : `${whoWord()}와의 기억 · ${profile.year}`;
+  $("#finish").style.display = isParent() ? "" : "none";
+  $("#rtitle").textContent = isParent() ? "그 시절의 흔적 남기기" : `${whoWord()}와의 흔적을 남겨 주세요`;
+  $("#rsub").textContent = isParent() ? "있으면 답장이 더 그때처럼 나와요" : "함께한 일이나 받은 편지를 적어 두면 이야기를 더 잘 이어요.";
+  $("#rwhen").placeholder = isParent() ? "예) 1995년 겨울, 첫 월급 받을 즈음" : "예) 열 살 여름, 바닷가";
+  newChat(); renderRec(); show("chat");
+}
+function suggestions() {
+  return isParent() ? ["첫 월급으로 무엇을 사셨어요?", "그해 출근길은 어땠어요?", "기억이 잘 안 나요"]
+    : ["같이 간 바다", `${whoWord()}가 해준 도시락`, "혼났던 날"];
+}
+function greeting() {
+  return isParent() ? `${profile.year}년,\n잠깐 돌아가 볼게요.\n어디서부터 시작할까요?` : `${whoWord()}와 함께한 날 중\n가장 오래 남은 하루는\n언제예요?`;
+}
+
+/* ---------- 대화 ---------- */
+const log = $("#log");
+function newChat() {
+  cur = { id: Date.now(), title: "새 대화", date: new Date().toISOString(), msgs: [] };
+  stopVoice(); renderLog();
+}
+function renderLog() {
+  log.innerHTML = "";
+  const sp = document.createElement("div"); sp.className = "sp"; log.appendChild(sp);
+  const g = document.createElement("div"); g.className = "q0"; g.textContent = greeting(); log.appendChild(g);
+  cur.msgs.forEach(m => addBubble(m.role === "user" ? "a" : "q", m.content, true));
+  if (!cur.msgs.length) {
+    const c = document.createElement("div"); c.className = "chips";
+    suggestions().forEach(s => { const b = document.createElement("button"); b.textContent = s; b.onclick = () => { $("#t").value = s; $("#t").focus(); upd(); }; c.appendChild(b); });
+    log.appendChild(c);
+  }
+  progress(); log.scrollTop = log.scrollHeight;
+}
+function addBubble(cls, text, quiet) {
+  const d = document.createElement("div"); d.className = cls; d.textContent = text;
+  const pr = $(".prog", log); if (pr) log.insertBefore(d, pr); else log.appendChild(d);
+  if (!quiet) log.scrollTop = log.scrollHeight; return d;
+}
+function progress() {
+  let p = $(".prog", log); if (p) p.remove();
+  if (!isParent()) return;
+  const u = cur.msgs.filter(m => m.role === "user").length;
+  p = document.createElement("div"); p.className = "prog";
+  p.innerHTML = `<span><i class="${u > 0 ? "on" : ""}"></i><i class="${u > 1 ? "on" : ""}"></i><i class="${u > 2 ? "on" : ""}"></i></span>` + (u >= 3 ? "이야기가 충분해요. 마치면 그림이 그려져요" : `이야기 ${3 - u}번 더 하면 오늘의 그림이 그려져요`);
+  log.appendChild(p);
+}
+function saveCur() {
+  if (!cur.msgs.length) return;
+  const first = cur.msgs.find(m => m.role === "user");
+  cur.title = first ? first.content.slice(0, 18) : "대화";
+  history = history.filter(h => h.id !== cur.id); history.unshift(JSON.parse(JSON.stringify(cur))); history = history.slice(0, 30);
+  LS.set("history", history);
+}
+async function ask(userText) {
+  if (busy) return; busy = true;
+  cur.msgs.push({ role: "user", content: userText });
+  addBubble("a", userText); progress();
+  const w = addBubble("wait", "…");
+  setStatus("생각하고 있어요");
+  let reply = null;
+  try {
+    const r = await fetch("/api/chat", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({
+      messages: cur.msgs, year: profile.year, who: profile.who, role: profile.role, child: profile.role === "child" ? profile.name : undefined, notes: notes.map(n => (n.when ? n.when + " · " : "") + n.text) }) });
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.error || "오류");
+    reply = j.reply;
+    w.remove(); cur.msgs.push({ role: "assistant", content: reply }); addBubble("q", reply); progress(); saveCur();
+  } catch (e) { w.textContent = "잠깐 연결이 끊겼어요: " + e.message; cur.msgs.pop(); }
+  busy = false;
+  if (reply) { $("#vcap").textContent = reply; $("#vcap").classList.remove("small"); }
+  afterReply(reply);
+}
+function upd() { const has = $("#t").value.trim().length > 0; $("#sendBtn").style.display = has ? "flex" : "none"; $("#micBtn").style.display = has ? "none" : "flex"; }
+$("#t").addEventListener("input", upd);
+$("#f").addEventListener("submit", e => { e.preventDefault(); const v = $("#t").value.trim(); if (!v) return; $("#t").value = ""; upd(); ask(v); });
+upd();
+$("#finish").onclick = () => { saveCur(); if (!cur.msgs.length) return toast("이야기를 조금 나눈 뒤에 마칠 수 있어요"); toast("오늘의 이야기를 저장했어요"); newChat(); };
+
+/* ---------- 음성 ---------- */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null, voiceOn = false, muted = false, speaking = false, full = false;
+function setStatus(s) { $("#vst").textContent = s; $("#vstat").textContent = s; }
+function setListening(on) { $("#app").classList.toggle("listening", on); }
+function startVoice() {
+  if (!SR) return toast("이 브라우저는 음성 인식을 지원하지 않아요. 크롬이나 사파리에서 열어 주세요");
+  voiceOn = true; muted = false; $("#app").classList.add("voice"); $("#app").classList.remove("muted"); $("#slash").style.display = "none";
+  setStatus("듣고 있어요"); listen();
+}
+function stopVoice() {
+  voiceOn = false; try { rec && rec.abort(); } catch (e) {} rec = null; try { speechSynthesis.cancel(); } catch (e) {}
+  setListening(false); $("#app").classList.remove("voice", "muted"); const l = $(".live", log); if (l) l.remove();
+  if (full) closeFull();
+}
+function listen() {
+  if (!voiceOn || muted || busy || speaking) return;
+  rec = new SR(); rec.lang = "ko-KR"; rec.interimResults = true; rec.continuous = false;
+  let live = null, finalText = "";
+  rec.onstart = () => { setListening(true); setStatus("듣고 있어요"); };
+  rec.onresult = e => {
+    let t = ""; for (const r of e.results) { t += r[0].transcript; if (r.isFinal) finalText = t; }
+    if (!live) { live = addBubble("a live", ""); }
+    live.textContent = t; const c = document.createElement("span"); c.className = "cur"; live.appendChild(c); log.scrollTop = log.scrollHeight;
+    $("#vcap").textContent = t; $("#vcap").classList.remove("small");
+  };
+  rec.onerror = e => { if (e.error === "not-allowed" || e.error === "service-not-allowed") { toast("마이크 사용을 허용해 주세요"); stopVoice(); } };
+  rec.onend = () => {
+    setListening(false);
+    if (live) live.remove();
+    const txt = (finalText || (live && live.textContent) || "").trim();
+    if (voiceOn && txt) ask(txt); else if (voiceOn) setTimeout(listen, 250);
+  };
+  try { rec.start(); } catch (e) {}
+}
+function afterReply(reply) {
+  if (!voiceOn) return;
+  if (!reply) return setTimeout(listen, 600);
+  if (!("speechSynthesis" in window)) return listen();
+  speaking = true; setStatus("말하는 중"); setListening(false);
+  const u = new SpeechSynthesisUtterance(reply); u.lang = "ko-KR"; u.rate = 0.98;
+  const v = speechSynthesis.getVoices().find(x => x.lang && x.lang.startsWith("ko")); if (v) u.voice = v;
+  u.onend = u.onerror = () => { speaking = false; if (voiceOn) listen(); };
+  speechSynthesis.cancel(); speechSynthesis.speak(u);
+}
+function toggleMute() {
+  muted = !muted; $("#app").classList.toggle("muted", muted); $("#slash").style.display = muted ? "" : "none"; $("#vmlab").textContent = muted ? "음소거 해제" : "음소거";
+  if (muted) { try { rec && rec.abort(); } catch (e) {} setStatus("음소거"); setListening(false); } else { setStatus("듣고 있어요"); listen(); }
+}
+$("#micBtn").onclick = startVoice;
+$("#vend").onclick = stopVoice;
+$("#mute").onclick = toggleMute; $("#vmute").onclick = toggleMute;
+function openFull() { full = true; $("#vcap").textContent = "화면 가운데 덩어리가 듣고 있어요.\n편하게 말씀해 주세요."; $("#vcap").classList.add("small"); $("#vhint").textContent = ""; show("vfull"); }
+function closeFull() { full = false; show("chat"); }
+$("#expand").onclick = openFull;
+$("#vchat").onclick = closeFull;
+$("#vclose").onclick = () => { stopVoice(); };
+$("#vdone").onclick = () => { stopVoice(); if (isParent()) $("#finish").click(); else { saveCur(); toast("이야기를 저장했어요"); newChat(); } };
+
+/* ---------- 메뉴 · 기록 ---------- */
+function openDrawer() { renderDrawer(); $("#drawer").classList.add("on"); }
+function closeDrawer() { $("#drawer").classList.remove("on"); }
+function renderDrawer() {
+  const d = $("#dlist"); d.innerHTML = "";
+  if (!history.length) { d.innerHTML = '<div class="rec" style="color:#8A8270"><span>아직 저장된 대화가 없어요</span></div>'; }
+  history.slice(0, 6).forEach(h => {
+    const b = document.createElement("button"); b.className = "rec"; const dt = new Date(h.date);
+    b.innerHTML = `<span></span><span>${dt.getMonth() + 1}.${dt.getDate()}</span>`; b.firstChild.textContent = h.title;
+    b.onclick = () => { cur = JSON.parse(JSON.stringify(h)); stopVoice(); renderLog(); closeDrawer(); show("chat"); }; d.appendChild(b);
+  });
+  $("#dcnt").textContent = isParent() && !notes.length ? "●" : "";
+}
+$("#menu").onclick = $("#menu2").onclick = openDrawer;
+$("#dclose").onclick = $("#shade").onclick = closeDrawer;
+$("#dnew").onclick = () => { saveCur(); newChat(); closeDrawer(); show("chat"); };
+$("#drec").onclick = () => { closeDrawer(); show("rec"); };
+$("#dreset").onclick = () => { if (confirm("저장된 대화와 기록을 모두 지우고 처음부터 다시 시작할까요?")) { ["profile", "notes", "history"].forEach(k => localStorage.removeItem("fx_" + k)); location.reload(); } };
+$$("[data-tab]").forEach(b => b.onclick = () => { if (b.dataset.tab === "rec") show("rec"); else { stopVoice(); show("chat"); } });
+function chkRec() { $("#rsave").disabled = !$("#rtxt").value.trim(); }
+$("#rtxt").addEventListener("input", chkRec);
+$("#rsave").onclick = () => {
+  notes.push({ text: $("#rtxt").value.trim(), when: $("#rwhen").value.trim(), date: new Date().toISOString() }); LS.set("notes", notes);
+  $("#rtxt").value = ""; $("#rwhen").value = ""; chkRec(); renderRec(); toast("남겼어요. 다음 대화부터 참고해요");
+};
+function renderRec() {
+  const l = $("#rlist"); l.innerHTML = "";
+  if (!notes.length) { l.innerHTML = '<div style="color:#8A8270">아직 남긴 기록이 없어요</div>'; return; }
+  notes.slice(-6).reverse().forEach(n => { const d = document.createElement("div"); const s = document.createElement("span"); s.textContent = n.text.slice(0, 40); const m = document.createElement("small"); const dt = new Date(n.date); m.textContent = `${dt.getMonth() + 1}.${dt.getDate()}`; d.append(s, m); l.appendChild(d); });
+}
+
+/* ---------- 진입 ---------- */
+if (profile) startApp(); else show("s1");
 </script>
 </body>
 </html>

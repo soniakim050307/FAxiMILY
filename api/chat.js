@@ -5,15 +5,21 @@ const MODEL = process.env.CLAUDE_MODEL || "claude-sonnet-5-5";
 const MAX_TURNS = 24;       // 비용 상한: 대화 길이 제한
 const MAX_CHARS = 600;      // 한 메시지 길이 제한
 
-function systemPrompt(year, who) {
+function systemPrompt(year, who, role, notes, child) {
   const w = who === "dad" ? "아버지" : "어머니";
-  return `당신은 "FAxiMILY"의 인터뷰어입니다. ${w}가 ${year}년, 자녀와 같은 나이였던 시절의 기억을 천천히 들려주도록 돕습니다.
+  const memo = Array.isArray(notes) && notes.length
+    ? "\n\n[가족이 남긴 기록 - 대화에 자연스럽게 참고하되, 그대로 읽어 주지는 않습니다]\n" + notes.slice(-12).map((n) => "- " + String(n).slice(0, 200)).join("\n")
+    : "";
+  const who2 = role === "child"
+    ? `지금 대화 상대는 자녀${child ? "(" + child + ")" : ""}입니다. ${w}와 함께했던 날들의 기억을 천천히 들려주도록 돕습니다.`
+    : `지금 대화 상대는 ${w}입니다. 자녀와 같은 나이였던 ${year}년 무렵의 기억을 천천히 들려주도록 돕습니다.`;
+  return `당신은 "FAxiMILY"의 인터뷰어입니다. ${who2}
 규칙:
-- 한 번에 질문은 하나만, 두 문장 이내로 짧게 묻습니다.
+- 한 번에 질문은 하나만, 전체 두 문장 이내로 짧게 묻습니다.
 - 답변을 한 줄로 따뜻하게 받아준 뒤, 그 시절의 장면(장소, 소리, 음식, 사람, 물건)으로 이어서 묻습니다.
 - 평가하거나 훈계하지 않습니다. 모르는 사실을 지어내지 않습니다.
 - 존댓말을 씁니다. 이모지는 쓰지 않습니다.
-- 말하기 싫은 주제는 넘어가도 된다고 부드럽게 말해줍니다.`;
+- 말하기 싫은 주제는 넘어가도 된다고 부드럽게 말해줍니다.${memo}`;
 }
 
 module.exports = async (req, res) => {
@@ -34,7 +40,7 @@ module.exports = async (req, res) => {
     const r = await fetch("https://api.anthropic.com/v1/messages", {
       method: "POST",
       headers: { "content-type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01" },
-      body: JSON.stringify({ model: MODEL, max_tokens: 1500, system: systemPrompt(year, body.who), messages: msgs }),
+      body: JSON.stringify({ model: MODEL, max_tokens: 1500, system: systemPrompt(year, body.who, body.role, body.notes, body.child), messages: msgs }),
     });
     const data = await r.json();
     if (!r.ok) return res.status(502).json({ error: (data?.error?.message || "Claude 호출 실패") + (r.status === 401 ? ` (서버가 받은 키: ${key.slice(0, 11)}… 길이 ${key.length})` : "") });
