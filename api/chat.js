@@ -34,11 +34,12 @@ module.exports = async (req, res) => {
     const r = await fetch("https://api.anthropic.com/v1/messages", {
       method: "POST",
       headers: { "content-type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01" },
-      body: JSON.stringify({ model: MODEL, max_tokens: 300, system: systemPrompt(year, body.who), messages: msgs }),
+      body: JSON.stringify({ model: MODEL, max_tokens: 1500, system: systemPrompt(year, body.who), messages: msgs }),
     });
     const data = await r.json();
     if (!r.ok) return res.status(502).json({ error: (data?.error?.message || "Claude 호출 실패") + (r.status === 401 ? ` (서버가 받은 키: ${key.slice(0, 11)}… 길이 ${key.length})` : "") });
     const text = (data.content || []).filter((b) => b.type === "text").map((b) => b.text).join("").trim();
+    if (!text) return res.status(502).json({ error: "빈 답변 (stop=" + data.stop_reason + ", blocks=" + (data.content || []).map((b) => b.type).join(",") + ")" });
     return res.status(200).json({ reply: text });
   } catch (e) {
     return res.status(500).json({ error: String(e.message || e) });
