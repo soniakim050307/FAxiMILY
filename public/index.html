@@ -135,6 +135,20 @@ textarea.in{height:96px;padding:14px 18px;border-radius:22px;resize:none}
 .list{border:1px solid var(--line);border-radius:20px;padding:0 16px;box-shadow:0 4px 14px rgba(110,70,58,.05)}
 .list div{display:flex;justify-content:space-between;gap:10px;min-height:46px;align-items:center;font-size:14px;padding:10px 0}
 .list div+div{border-top:1px solid var(--line)}
+.opt{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:10px 16px;margin-bottom:10px;border:1px solid var(--line);border-radius:32px;background:#fff;text-align:left;box-shadow:0 4px 14px rgba(110,70,58,.06)}
+.opt .ic{flex:none;width:40px;height:40px;border-radius:20px;background:var(--cream);display:flex;align-items:center;justify-content:center}
+.opt .tx{flex:1;min-width:0}.opt .tx b{display:block;font-size:15px}.opt .tx small{display:block;margin-top:2px;font-size:12px;color:var(--sub)}
+.opt .tag{flex:none;font-style:normal;font-size:11px;font-weight:700;color:#fff;padding:5px 9px;border-radius:12px;background:linear-gradient(135deg,var(--pink2),var(--pink))}
+.shot{position:relative;display:flex;align-items:center;justify-content:center;height:150px;border-radius:24px;border:1.5px dashed rgba(90,80,70,.4);overflow:hidden;cursor:pointer}
+.shot img{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shot.has{border-style:solid;border-color:rgba(188,122,108,.7)}.shot.has img{display:block}.shot.has .ph{display:none}
+.shot .ph{display:flex;align-items:center;gap:14px}.shot .ph b{display:block;font-size:16px}.shot .ph small{display:block;margin-top:3px;font-size:12px;line-height:1.5;color:var(--sub)}
+.swrow{display:flex;align-items:center;gap:12px;margin-top:16px;padding:12px 16px;border:1px solid var(--line);border-radius:22px}
+.swrow>div{flex:1}.swrow b{display:block;font-size:14px}.swrow small{display:block;font-size:12px;color:var(--sub)}
+.sw{flex:none;width:52px;height:32px;border-radius:16px;border:0;padding:3px;display:flex;align-items:center;background:rgba(31,31,31,.22)}
+.sw i{width:26px;height:26px;border-radius:13px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.sw.on{background:linear-gradient(135deg,var(--pink2),var(--pink));justify-content:flex-end}
+.list .th{flex:none;width:34px;height:34px;border-radius:8px;object-fit:cover;margin-right:10px}
 .list small{flex:none;font-family:"Space Grotesk";font-size:12px;color:var(--sub)}
 .toast{position:absolute;left:50%;bottom:110px;transform:translateX(-50%);background:#1F1F1F;color:#fff;padding:10px 16px;border-radius:20px;font-size:14px;z-index:50;opacity:0;pointer-events:none;transition:opacity .2s;max-width:86%;text-align:center}
 .toast.on{opacity:1}
@@ -231,14 +245,41 @@ textarea.in{height:96px;padding:14px 18px;border-radius:22px;resize:none}
   </div>
   <div class="pad" style="padding-top:26px">
     <h1 id="rtitle">그 시절의 흔적 남기기</h1>
-    <p class="p" id="rsub" style="margin-top:8px">있으면 답장이 더 그때처럼 나와요</p>
-    <label class="f">기억이나 메모</label>
-    <textarea class="in" id="rtxt" placeholder="예) 첫 월급 받던 날 카세트를 샀다"></textarea>
+    <p class="p" id="rsub" style="margin:8px 0 14px">있으면 답장이 더 그때처럼 나와요</p>
+    <button class="opt" id="oadd"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5F564A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2"/><path d="M21 16l-5-5-8 8"/></svg></span><span class="tx"><b id="oaddt">그림 · 편지 · 메모</b><small id="oadds">카메라로 찍거나 앨범에서 골라요</small></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8A7F78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+    <button class="opt" id="ohand"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5F564A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11a2.1 2.1 0 00-3-3L5 16l-1 4z"/></svg></span><span class="tx"><b>손글씨 샘플</b><small>답장 글씨체를 만들어요</small></span><i class="tag" id="htag">필요 · 1분</i></button>
+    <div class="lab" style="margin:22px 0 10px;padding:0">최근 남긴 기록</div>
+    <div class="list" id="rlist"></div>
+  </div>
+</section>
+
+<section class="view" id="radd">
+  <div class="top"><button class="circle" data-back="rec" aria-label="뒤로"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F1F1F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><div style="font-size:16px;font-weight:700;text-align:center">기록 남기기</div><span></span></div>
+  <div class="pad" style="padding-top:18px">
+    <label class="shot" id="rshot" for="rfile"><img id="rprev" alt=""><span class="ph" id="rph"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#5F564A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span><b>사진으로 올리기</b><small>그림 · 편지 · 메모<br>카메라로 찍거나 앨범에서 골라요</small></span></span></label>
+    <input type="file" id="rfile" accept="image/*" hidden>
     <label class="f">언제쯤인가요?</label>
     <input class="in" id="rwhen" placeholder="예) 1995년 겨울, 첫 월급 받을 즈음">
-    <button class="btn" id="rsave" style="margin-top:18px" disabled>남기기</button>
-    <div class="lab" style="margin:26px 0 10px;padding:0">최근 남긴 기록</div>
-    <div class="list" id="rlist"></div>
+    <label class="f">한 줄 설명 <span style="font-weight:400;color:var(--sub)">(선택)</span></label>
+    <input class="in" id="rtxt" placeholder="예) 첫 월급 받던 날 샀던 카세트">
+    <div class="swrow" id="pubrow"><div><b>자녀에게 보여주기</b><small>꺼두면 AI만 참고해요</small></div><button type="button" class="sw on" id="rpub" role="switch" aria-checked="true" aria-label="자녀에게 보여주기"><i></i></button></div>
+    <button class="btn" id="rsave" style="margin-top:20px" disabled>남기기</button>
+  </div>
+</section>
+
+<section class="view" id="rhand">
+  <div class="top"><button class="circle" data-back="rec" aria-label="뒤로"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F1F1F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><div style="font-size:16px;font-weight:700;text-align:center">손글씨 샘플</div><span></span></div>
+  <div class="pad" style="padding-top:18px">
+    <h1 style="font-size:22px">손글씨 샘플 남기기</h1>
+    <p class="p" style="margin:6px 0 14px;font-size:13px">아래 문장을 평소 쓰던 대로 종이에 써서 사진을 찍어 올려 주세요. 답장 글씨체를 만드는 데 쓰여요.</p>
+    <div class="list" style="padding:2px 18px;margin-bottom:14px">
+      <div style="font-size:16px;font-weight:700;line-height:1.5;display:block">뒤뜰 풀잎에 맺힌 이슬이 유난히 빛나던 아침</div>
+      <div style="font-size:16px;font-weight:700;line-height:1.5;display:block">괜찮아, 쉬어 가는 길에도 꽃은 핀다</div>
+      <div style="font-size:16px;font-weight:700;line-height:1.5;display:block">야속한 바람도 쪽빛 하늘 아래선 쉬어 가는 의외로 고요한 정오</div>
+    </div>
+    <label class="shot" id="hshot" for="hfile" style="height:140px"><img id="hprev" alt=""><span class="ph" id="hph" style="flex-direction:column;gap:6px;text-align:center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#5F564A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><b id="hlabel">사진 찍기</b><small>또는 앨범에서 고르기</small></span></label>
+    <input type="file" id="hfile" accept="image/*" hidden>
+    <button class="btn" id="hsave" style="margin-top:20px" disabled>남기기</button>
   </div>
 </section>
 
@@ -317,6 +358,8 @@ function startApp() {
     $("#rtitle").textContent = isParent() ? "그 시절의 흔적 남기기" : `${whoWord()}와의 흔적을 남겨 주세요`;
   $("#rsub").textContent = isParent() ? "있으면 답장이 더 그때처럼 나와요" : "함께한 일이나 받은 편지를 적어 두면 이야기를 더 잘 이어요.";
   $("#rwhen").placeholder = isParent() ? "예) 1995년 겨울, 첫 월급 받을 즈음" : "예) 열 살 여름, 바닷가";
+  $("#ohand").style.display = isParent() ? "" : "none"; $("#pubrow").style.display = isParent() ? "" : "none";
+  $("#oaddt").textContent = isParent() ? "그림 · 편지 · 메모" : "사진 · 편지 · 메모"; $("#oadds").textContent = isParent() ? "카메라로 찍거나 앨범에서 골라요" : "함께 찍은 사진, 받은 편지를 올려요";
   newChat(); renderRec(); show("chat");
 }
 function suggestions() {
@@ -408,7 +451,7 @@ function startVoice() {
   setStatus("듣고 있어요"); listen();
 }
 function stopVoice() {
-  voiceOn = false; try { rec && rec.abort(); } catch (e) {} rec = null; try { speechSynthesis.cancel(); } catch (e) {}
+  voiceOn = false; try { rec && rec.abort(); } catch (e) {} rec = null; try { speechSynthesis.cancel(); } catch (e) {} try { curAudio && curAudio.pause(); curAudio = null; } catch (e) {}
   setListening(false); $("#app").classList.remove("voice", "muted"); const l = $(".live", log); if (l) l.remove();
   if (full) closeFull();
 }
@@ -432,19 +475,45 @@ function listen() {
   };
   try { rec.start(); } catch (e) {}
 }
-function afterReply(reply) {
+let ttsOK = true, curAudio = null;
+function pickVoice() {
+  const vs = speechSynthesis.getVoices().filter(x => x.lang && x.lang.toLowerCase().replace("_", "-").startsWith("ko"));
+  const score = v => { const n = (v.name || "").toLowerCase(); let k = 0; if (/natural|neural|premium|enhanced/.test(n)) k += 5; if (/google|yuna|sora|sun-hi|sunhi|heami/.test(n)) k += 3; if (/compact/.test(n)) k -= 4; if (!v.localService) k += 1; return k; };
+  return vs.sort((a, b) => score(b) - score(a))[0];
+}
+async function speakAI(text) {
+  const r = await fetch("/api/tts", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text }) });
+  if (!r.ok) { if (r.status === 501) ttsOK = false; throw new Error("tts"); }
+  const url = URL.createObjectURL(await r.blob());
+  return new Promise((ok, no) => { const a = new Audio(url); curAudio = a; a.onended = () => { curAudio = null; ok(); }; a.onerror = () => { curAudio = null; no(new Error("audio")); }; a.play().catch(no); });
+}
+function speakBrowser(text) {
+  return new Promise(ok => {
+    const parts = text.match(/[^.!?。]+[.!?。]?/g) || [text]; let i = 0;
+    const next = () => {
+      if (!voiceOn || i >= parts.length) return ok();
+      const u = new SpeechSynthesisUtterance(parts[i++].trim()); u.lang = "ko-KR"; u.rate = 0.94; u.pitch = 1.04;
+      const v = pickVoice(); if (v) u.voice = v;
+      u.onend = u.onerror = () => setTimeout(next, 120);
+      speechSynthesis.speak(u);
+    };
+    speechSynthesis.cancel(); next();
+  });
+}
+async function afterReply(reply) {
   if (!voiceOn) return;
   if (!reply) return setTimeout(listen, 600);
-  if (!("speechSynthesis" in window)) return listen();
   speaking = true; setStatus("말하는 중"); setListening(false);
-  const u = new SpeechSynthesisUtterance(reply); u.lang = "ko-KR"; u.rate = 0.98;
-  const v = speechSynthesis.getVoices().find(x => x.lang && x.lang.startsWith("ko")); if (v) u.voice = v;
-  u.onend = u.onerror = () => { speaking = false; if (voiceOn) listen(); };
-  speechSynthesis.cancel(); speechSynthesis.speak(u);
+  try {
+    if (ttsOK) await speakAI(reply); else throw 0;
+  } catch (e) {
+    if ("speechSynthesis" in window) await speakBrowser(reply);
+  }
+  speaking = false; if (voiceOn) listen();
 }
 function toggleMute() {
   muted = !muted; $("#app").classList.toggle("muted", muted); $("#slash").style.display = muted ? "" : "none"; $("#vmlab").textContent = muted ? "음소거 해제" : "음소거";
-  if (muted) { try { rec && rec.abort(); } catch (e) {} setStatus("음소거"); setListening(false); } else { setStatus("듣고 있어요"); listen(); }
+  if (muted) { try { rec && rec.abort(); } catch (e) {} try { speechSynthesis.cancel(); curAudio && curAudio.pause(); } catch (e) {} setStatus("음소거"); setListening(false); } else { setStatus("듣고 있어요"); listen(); }
 }
 $("#micBtn").onclick = startVoice;
 $("#vend").onclick = stopVoice;
@@ -517,16 +586,40 @@ $("#dnew").onclick = () => { saveCur(); newChat(); closeDrawer(); show("chat"); 
 $("#drec").onclick = () => { closeDrawer(); show("rec"); };
 $("#dreset").onclick = () => { if (confirm("저장된 대화와 기록을 모두 지우고 처음부터 다시 시작할까요?")) { ["profile", "notes", "history", "gallery"].forEach(k => localStorage.removeItem("fx_" + k)); location.reload(); } };
 $$("[data-tab]").forEach(b => b.onclick = () => { if (b.dataset.tab === "rec") show("rec"); else { stopVoice(); show("chat"); } });
-function chkRec() { $("#rsave").disabled = !$("#rtxt").value.trim(); }
+/* ---------- 기록 ---------- */
+let rimg = null, himg = null, rpub = true;
+$$("[data-back]").forEach(b => b.onclick = () => show(b.dataset.back));
+$("#oadd").onclick = () => { rimg = null; $("#rfile").value = ""; $("#rtxt").value = ""; $("#rwhen").value = ""; setShot("r", null); chkRec(); show("radd"); };
+$("#ohand").onclick = () => { himg = null; $("#hfile").value = ""; setShot("h", null); $("#hsave").disabled = true; show("rhand"); };
+function shrink(file) {
+  return new Promise(res => {
+    const fr = new FileReader();
+    fr.onload = () => { const im = new Image(); im.onload = () => { const k = Math.min(1, 900 / Math.max(im.width, im.height)); const c = document.createElement("canvas"); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); res(c.toDataURL("image/jpeg", .72)); }; im.onerror = () => res(null); im.src = fr.result; };
+    fr.onerror = () => res(null); fr.readAsDataURL(file);
+  });
+}
+function setShot(p, url) { $("#" + p + "prev").src = url || ""; $("#" + p + "shot").classList.toggle("has", !!url); if (p === "h") $("#hlabel").textContent = url ? "사진이 올라갔어요" : "사진 찍기"; }
+$("#rfile").onchange = async e => { const f = e.target.files[0]; if (!f) return; rimg = await shrink(f); setShot("r", rimg); chkRec(); };
+$("#hfile").onchange = async e => { const f = e.target.files[0]; if (!f) return; himg = await shrink(f); setShot("h", himg); $("#hsave").disabled = !himg; };
+$("#rpub").onclick = () => { rpub = !rpub; $("#rpub").classList.toggle("on", rpub); $("#rpub").setAttribute("aria-checked", rpub); };
+function chkRec() { $("#rsave").disabled = !(rimg || $("#rtxt").value.trim()); }
 $("#rtxt").addEventListener("input", chkRec);
+function saveLS() { try { LS.set("notes", notes); return true; } catch (e) { toast("저장 공간이 부족해요. 사진을 줄여 주세요"); return false; } }
 $("#rsave").onclick = () => {
-  notes.push({ text: $("#rtxt").value.trim(), when: $("#rwhen").value.trim(), date: new Date().toISOString() }); LS.set("notes", notes);
-  $("#rtxt").value = ""; $("#rwhen").value = ""; chkRec(); renderRec(); toast("남겼어요. 다음 대화부터 참고해요");
+  notes.push({ text: $("#rtxt").value.trim() || (rimg ? "사진으로 남긴 기록" : ""), when: $("#rwhen").value.trim(), date: new Date().toISOString(), img: rimg, show: isParent() ? rpub : true });
+  if (!saveLS()) { notes.pop(); return; }
+  renderRec(); show("rec"); toast("남겼어요. 다음 대화부터 참고해요");
+};
+$("#hsave").onclick = () => {
+  notes.push({ text: "손글씨 샘플", when: "", date: new Date().toISOString(), img: himg, hand: true, show: false });
+  if (!saveLS()) { notes.pop(); return; }
+  renderRec(); show("rec"); toast("손글씨 샘플을 남겼어요");
 };
 function renderRec() {
   const l = $("#rlist"); l.innerHTML = "";
-  if (!notes.length) { l.innerHTML = '<div style="color:#8A8270">아직 남긴 기록이 없어요</div>'; return; }
-  notes.slice(-6).reverse().forEach(n => { const d = document.createElement("div"); const s = document.createElement("span"); s.textContent = n.text.slice(0, 40); const m = document.createElement("small"); const dt = new Date(n.date); m.textContent = `${dt.getMonth() + 1}.${dt.getDate()}`; d.append(s, m); l.appendChild(d); });
+  $("#htag").textContent = notes.some(n => n.hand) ? "완료" : "필요 · 1분";
+  if (!notes.length) { l.innerHTML = '<div style="color:#8A7F78">아직 남긴 기록이 없어요</div>'; return; }
+  notes.slice(-6).reverse().forEach(n => { const d = document.createElement("div"); const s = document.createElement("span"); s.style.cssText = "display:flex;align-items:center;min-width:0"; if (n.img) { const t = document.createElement("img"); t.className = "th"; t.src = n.img; t.alt = ""; s.appendChild(t); } const tx = document.createElement("span"); tx.textContent = n.text.slice(0, 40); s.appendChild(tx); const m = document.createElement("small"); const dt = new Date(n.date); m.textContent = `${dt.getMonth() + 1}.${dt.getDate()}`; d.append(s, m); l.appendChild(d); });
 }
 
 /* ---------- 진입 ---------- */
