@@ -76,7 +76,7 @@ textarea.in{height:96px;padding:14px 18px;border-radius:22px;resize:none}
 
 /* orb */
 .orb{position:relative}
-.orb .in{position:absolute;left:50%;top:50%;width:230px;height:230px;margin:-115px 0 0 -115px}
+.orb .oin{position:absolute;left:50%;top:50%;width:230px;height:230px;margin:-115px 0 0 -115px}
 .orb .br{position:absolute;inset:0;animation:breathe 4.5s ease-in-out infinite}
 .listening .orb .br{animation-duration:1.8s}
 .orb .b{position:absolute;filter:blur(6px)}
@@ -194,7 +194,7 @@ textarea.in{height:96px;padding:14px 18px;border-radius:22px;resize:none}
   <div class="bar">
     <div id="fbar" style="display:none;margin-bottom:10px"><button type="button" class="fin" id="finish"><span id="ftxt"></span><b>그림 보기<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="display:inline;vertical-align:-3px;margin-left:4px"><path d="M5 12l5 5 9-10"/></svg></b></button></div>
     <div id="tbar"><form class="pill" id="f"><input id="t" placeholder="말하거나 적어 주세요" autocomplete="off"><button type="button" class="rnd dark" id="micBtn" aria-label="말하기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button><button type="submit" class="rnd pink" id="sendBtn" aria-label="보내기" style="display:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></form></div>
-    <div id="vbar"><div class="pill" style="padding-left:14px;gap:10px"><div class="orb" style="width:44px;height:44px;flex:none"><div class="in" style="transform:scale(.21)"><div class="br"><div class="g"></div><div class="b b1"></div><div class="b b2"></div><div class="b b3"></div></div></div></div><div class="vst" id="vst">듣고 있어요</div><button class="rnd plain" id="expand" aria-label="크게 보기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5F564A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button><button class="rnd soft" id="mute" aria-label="음소거"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F1F1F" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/><path id="slash" d="M4 4l16 16" style="display:none"/></svg></button><button class="rnd dark" id="vend" aria-label="음성 끝내기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
+    <div id="vbar"><div class="pill" style="padding-left:14px;gap:10px"><div class="orb" style="width:44px;height:44px;flex:none"><div class="oin" style="transform:scale(.21)"><div class="br"><div class="g"></div><div class="b b1"></div><div class="b b2"></div><div class="b b3"></div></div></div></div><div class="vst" id="vst">듣고 있어요</div><button class="rnd plain" id="expand" aria-label="크게 보기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5F564A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button><button class="rnd soft" id="mute" aria-label="음소거"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F1F1F" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/><path id="slash" d="M4 4l16 16" style="display:none"/></svg></button><button class="rnd dark" id="vend" aria-label="음성 끝내기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
   </div>
 </section>
 
@@ -202,7 +202,7 @@ textarea.in{height:96px;padding:14px 18px;border-radius:22px;resize:none}
 <section class="view" id="vfull">
   <div class="top"><button class="circle" id="vclose" aria-label="닫기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F1F1F" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="done" style="font-weight:400;color:#4A4338;height:36px;border-radius:18px;font-size:13px;gap:8px"><i style="width:8px;height:8px;border-radius:4px;background:var(--pink);animation:blinkv 1.4s infinite"></i><span id="vstat">듣고 있어요</span></div><span></span></div>
   <div class="center">
-    <div class="orb" id="bigorb" style="width:140px;height:140px;margin-top:40px"><div class="in" style="transform:scale(.6)"><div class="br"><div class="g"></div><div class="b b1"></div><div class="b b2"></div><div class="b b3"></div></div></div></div>
+    <div class="orb" id="bigorb" style="width:140px;height:140px;margin-top:40px"><div class="oin" style="transform:scale(.6)"><div class="br"><div class="g"></div><div class="b b1"></div><div class="b b2"></div><div class="b b3"></div></div></div></div>
     <div class="cap" id="vcap"></div>
     <div class="hint" id="vhint"></div>
   </div>
@@ -463,7 +463,7 @@ async function draw() {
   if (drawing) return; drawing = true; const conv = cur;
   show("art");
   $("#abody").innerHTML = `<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:34px">
-    <div class="orb listening" style="width:140px;height:140px"><div class="in" style="transform:scale(.6)"><div class="br"><div class="g"></div><div class="b b1"></div><div class="b b2"></div><div class="b b3"></div></div></div></div>
+    <div class="orb listening" style="width:140px;height:140px"><div class="oin" style="transform:scale(.6)"><div class="br"><div class="g"></div><div class="b b1"></div><div class="b b2"></div><div class="b b3"></div></div></div></div>
     <div><div style="font-size:20px;font-weight:700;line-height:1.5">이야기를 그림으로<br>옮기고 있어요</div><p class="p" style="margin-top:10px">30초쯤 걸려요</p></div></div>`;
   try {
     const r = await fetch("/api/draw", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ messages: conv.msgs, year: profile.year, who: profile.who, role: profile.role, notes: notes.map(n => n.text) }) });
