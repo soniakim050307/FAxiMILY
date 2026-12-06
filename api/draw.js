@@ -24,7 +24,7 @@ module.exports = async (req, res) => {
   const who = body.role === "child" ? `자녀가 ${w}와 함께한 기억` : `${w}가 ${body.year || ""}년 무렵의 기억`;
 
   const example = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none" stroke="#1F1F1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M96 238 C84 196 112 168 160 172 C214 168 244 198 232 246 C206 262 130 264 96 238 Z" fill="#F6A6BE" fill-opacity=".7" stroke="none"/>
+  <path d="M96 238 C84 196 112 168 160 172 C214 168 244 198 232 246 C206 262 130 264 96 238 Z" fill="#E3B4A8" fill-opacity=".7" stroke="none"/>
   <circle cx="150" cy="120" r="30"/>
   <path d="M122 112 C126 84 170 82 180 110"/>
   <path d="M142 126 v.5 M160 126 v.5 M146 138 q6 6 12 0"/>
@@ -43,7 +43,7 @@ module.exports = async (req, res) => {
 - 사람은 동그란 머리, 점으로 찍은 눈, 작은 입, 둥근 몸통, 선으로 된 팔다리로 단순하게 그립니다. 아래 예시와 같은 느낌입니다.
 - 사물(카세트, 냄비, 버스, 가방 등)은 알아볼 수 있는 가장 단순한 모양으로 그리고, 크기 비율을 자연스럽게 맞춥니다.
 - 요소가 서로 겹쳐 엉키지 않게 위치를 먼저 정하고, 바닥선 하나를 그어 땅에 놓이게 합니다.
-- 검은 선(#1F1F1F, 굵기 3)만 쓰고, 분홍 크레용 칠을 한두 군데 선 뒤로 살짝 어긋나게 깔아 줍니다(fill="#F6A6BE", fill-opacity=".7", stroke="none"). 배경은 칠하지 않습니다(투명).
+- 검은 선(#1F1F1F, 굵기 3)만 쓰고, 분홍 크레용 칠을 한두 군데 선 뒤로 살짝 어긋나게 깔아 줍니다(fill="#E3B4A8", fill-opacity=".7", stroke="none"). 배경은 칠하지 않습니다(투명).
 - 선은 약간 흔들리게(곡선 위주). 글자(text)는 넣지 않습니다. viewBox="0 0 400 400".
 - 대화에 나오지 않은 사실은 지어내지 않습니다.
 
