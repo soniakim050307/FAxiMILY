@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>FAxiMILY</title><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#BC7A6C">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--pink:#BC7A6C;--pink2:#D49C8F;--ink:#1F1F1F;--sub:#5F564A;--line:rgba(110,70,58,.12);--cream:#F6F3EF}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%}
-body{background:#fff;color:var(--ink);font-family:"Noto Sans KR",-apple-system,"Apple SD Gothic Neo",sans-serif}
+body{background:#fff;color:var(--ink);font-family:"Inter","Noto Sans KR",-apple-system,"Apple SD Gothic Neo",sans-serif}
 button{font-family:inherit;cursor:pointer;color:inherit}
 .app{position:relative;max-width:430px;margin:0 auto;height:100dvh;overflow:hidden;background:#fff}
 .view{position:absolute;inset:0;display:none;flex-direction:column}
@@ -111,12 +111,12 @@ textarea.in{height:96px;padding:14px 18px;border-radius:22px;resize:none}
 @keyframes slide{from{transform:translateX(-30px);opacity:0}}
 .mrow{display:flex;align-items:center;gap:14px;height:52px;padding:0 14px;border:0;background:transparent;font-size:16px;border-radius:26px;width:100%;text-align:left}
 .mrow:active{background:var(--cream)}
-.mrow .bd{margin-left:auto;color:var(--pink);font-family:"Space Grotesk";font-weight:700;font-size:14px}
+.mrow .bd{margin-left:auto;color:var(--pink);font-family:"Inter";font-weight:700;font-size:14px}
 .newc{display:flex;align-items:center;gap:12px;height:52px;padding:0 16px;border:1px solid var(--line);background:#fff;border-radius:26px;font-size:16px;font-weight:700;width:100%;box-shadow:0 4px 14px rgba(110,70,58,.06)}
 .lab{margin:34px 0 6px;padding:0 14px;font-size:12px;font-weight:700;color:var(--sub)}
 .rec{display:flex;justify-content:space-between;gap:10px;height:44px;align-items:center;padding:0 14px;border:0;background:transparent;font-size:15px;width:100%;text-align:left;border-radius:22px}
 .rec span:first-child{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.rec span:last-child{flex:none;font-family:"Space Grotesk";font-size:12px;color:#8A5548}
+.rec span:last-child{flex:none;font-family:"Inter";font-size:12px;color:#8A5548}
 .prof{margin-top:auto;display:flex;align-items:center;gap:12px;height:60px;padding:0 14px 0 8px;border:1px solid var(--line);border-radius:30px;background:#fff;box-shadow:0 4px 14px rgba(110,70,58,.06)}
 .prof .av{width:44px;height:44px;border-radius:22px;background:#F3EFEA;display:flex;align-items:center;justify-content:center;font-weight:700}
 
@@ -149,7 +149,7 @@ textarea.in{height:96px;padding:14px 18px;border-radius:22px;resize:none}
 .sw i{width:26px;height:26px;border-radius:13px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2)}
 .sw.on{background:linear-gradient(135deg,var(--pink2),var(--pink));justify-content:flex-end}
 .list .th{flex:none;width:34px;height:34px;border-radius:8px;object-fit:cover;margin-right:10px}
-.list small{flex:none;font-family:"Space Grotesk";font-size:12px;color:var(--sub)}
+.list small{flex:none;font-family:"Inter";font-size:12px;color:var(--sub)}
 .toast{position:absolute;left:50%;bottom:110px;transform:translateX(-50%);background:#1F1F1F;color:#fff;padding:10px 16px;border-radius:20px;font-size:14px;z-index:50;opacity:0;pointer-events:none;transition:opacity .2s;max-width:86%;text-align:center}
 .toast.on{opacity:1}
 </style>
@@ -550,7 +550,7 @@ function showArt(it, fresh) {
   const d = new Date(it.date);
   $("#abody").innerHTML = `<div style="padding:6px 6px 0"><div class="artcard"><img alt=""></div></div>
     <div style="text-align:center;margin-top:26px"><div style="font-size:22px;font-weight:700" id="atitle"></div><p class="p" style="margin-top:8px;font-size:15px" id="acap"></p>
-    <p class="p" style="margin-top:10px;font-size:12px;font-family:'Space Grotesk'">${d.getMonth() + 1}.${d.getDate()} · ${it.year}</p></div>
+    <p class="p" style="margin-top:10px;font-size:12px;font-family:'Inter'">${d.getMonth() + 1}.${d.getDate()} · ${it.year}</p></div>
     <div class="foot"><button class="btn" id="anew">${fresh ? "새 대화 시작하기" : "닫기"}</button><button class="btn ghost" id="agal">갤러리에서 보기</button></div>`;
   $("#abody img").src = svgUrl(it.svg); $("#atitle").textContent = it.title; $("#acap").textContent = it.caption;
   $("#anew").onclick = () => { if (fresh) { newChat(); show("chat"); } else show("gal"); };
